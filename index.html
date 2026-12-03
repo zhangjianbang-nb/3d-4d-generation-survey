@@ -135,7 +135,7 @@ footer{text-align:center;color:#90a4ae;font-size:11.5px;margin-top:34px}
 <article class="card" id="2303.11989"><div class="card-head"><span class="rank">#36</span><span class="badge" style="background:#ef6c00">8&#9733; 重要进展</span><span class="tier t-OTHER">其他机构</span><span class="venue">ICCV 2023 (Oral)</span></div><h3><a href="https://arxiv.org/abs/2303.11989" target="_blank">Text2Room: Extracting Textured 3D Meshes from 2D Text-to-Image Models</a></h3><div class="meta">Lukas Höllein, Ang Cao, Andrew Owens et al. · arXiv <a href="https://arxiv.org/abs/2303.11989" target="_blank">2303.11989</a> · <a href="https://arxiv.org/pdf/2303.11989" target="_blank">PDF</a></div><p class="one"><b>一句话：</b>用 2D 文生图 + 单目深度 + 文本条件 inpainting，按定制视角选择逐帧扩展并连续对齐融合，首次从纯文本生成房间级带纹理 3D mesh（ICCV 2023 Oral）。</p><div class="idea"><b>核心思想：</b>不优化 3D 场，而是把 2D 生成图“贴”到一个不断扩展的网格上：每生成一个新视角，就用深度图把像素反投影成网格，并用 inpainting 补全重叠区域，连续对齐消除接缝。</div><div class="figs"><figure><a href="figures/2303.11989_fig1.png" target="_blank"><img loading="lazy" src="figures/2303.11989_fig1.png" alt="2303.11989 Figure 1"></a><figcaption>论文原文 Figure 1（第 1 页裁剪）</figcaption></figure><figure><a href="figures/2303.11989_fig2.png" target="_blank"><img loading="lazy" src="figures/2303.11989_fig2.png" alt="2303.11989 Figure 2"></a><figcaption>论文原文 Figure 2（第 3 页裁剪）</figcaption></figure></div><table class="detail"><tr><th>问题</th><td>已有文生 3D 多聚焦单物体或 zoom-out 轨迹，无法生成多物体、有明确几何的房间级场景。</td></tr><tr><th>方法/机制</th><td>[&#x27;定制视角选择：从当前视角向左右/上方逐步扩展，保证每次新视角与已有几何有足够重叠&#x27;, &#x27;单目深度估计把 2D 图像反投影为网格片段&#x27;, &#x27;文本条件 inpainting 补全新视角中与已有几何重叠/遮挡的区域&#x27;, &#x27;连续对齐：迭代融合场景帧与已有几何，形成无缝带纹理 mesh&#x27;]</td></tr><tr><th>训练</th><td>无需 3D 训练；直接用预训练 2D 文生图、深度与 inpainting 模型。</td></tr><tr><th>数据</th><td>2D 预训练模型；无 3D 监督。</td></tr><tr><th>核心结果</th><td>首个从纯文本生成房间级 3D 几何与可信纹理的方法；ICCV 2023 Oral。</td></tr><tr><th>不足</th><td>(1) 依赖单目深度精度，几何有畸变；(2) 视角扩展策略固定，布局可控性弱；(3) 接缝与重复纹理；(4) 生成耗时随房间规模增长。</td></tr><tr><th>关联论文</th><td>SceneCraft、Holodeck、CityDreamer、Text2NeRF、SceneDiffusion</td></tr><tr><th>开源</th><td>是（项目页 lukashoel.github.io/Text2Room）</td></tr></table></article>
 <h2 class="sec" id="quick">二、速览表（130 篇，按主题分组）</h2>
 <p style="font-size:12.5px;color:#546e7a">速览表按 10 个主题分组、组内按发表时间倒序；venue 取自 arXiv comment/journal_ref（104 篇可解析），其余标注"预印本"。</p>
-<table class="lo"><tr><th>主题</th><th>论文（点击到 arXiv）</th><th>时间 / 出处</th><th>一句话</th></tr>
+<div class="tscroll"><table class="lo"><tr><th>主题</th><th>论文（点击到 arXiv）</th><th>时间 / 出处</th><th>一句话</th></tr>
 <tr><td class="cat">SDS/2D-lifting</td><td><a href="https://arxiv.org/abs/2603.09266" target="_blank">ForgeDreamer: Industrial Text-to-3D Generation with Multi-Expert LoRA and Cross-View Hypergraph</a><div class="qid">arXiv 2603.09266</div></td><td>2026-03<br><span class="qv">CVPR 2026</span></td><td>工业级文生 3D：多专家 LoRA 抑制类别知识干扰，跨视图超图强化几何一致性。</td></tr>
 <tr><td class="cat">SDS/2D-lifting</td><td><a href="https://arxiv.org/abs/2511.05609" target="_blank">Walking the Schrödinger Bridge: A Direct Trajectory for Text-to-3D Generation</a><div class="qid">arXiv 2511.05609</div></td><td>2025-11<br><span class="qv">NEURIPS 2025</span></td><td>用 Schrödinger Bridge 把 SDS 的随机蒸馏换成确定性直接轨迹，缓解文生 3D 的过饱和与过平滑。</td></tr>
 <tr><td class="cat">SDS/2D-lifting</td><td><a href="https://arxiv.org/abs/2511.01767" target="_blank">Wonder3D++: Cross-domain Diffusion for High-fidelity 3D Generation from a Single Image</a><div class="qid">arXiv 2511.01767</div></td><td>2025-11<br><span class="qv">TPAMI</span></td><td>跨域扩散（法线 + RGB）单图生成高保真带纹理 mesh，摆脱逐形状 SDS 优化。</td></tr>
@@ -266,7 +266,7 @@ footer{text-align:center;color:#90a4ae;font-size:11.5px;margin-top:34px}
 <tr><td class="cat">物理与运动</td><td><a href="https://arxiv.org/abs/2608.06722" target="_blank">CustomDance: Customized 3D Dance Generation with Coarse-to-Fine Human-Centered Interactive Contr</a><div class="qid">arXiv 2608.06722</div></td><td>2026-08<br><span class="qv">SIGGRAPH</span></td><td>CustomDance：粗到细、以人为中心的交互控制定制 3D 舞蹈生成。</td></tr>
 <tr><td class="cat">物理与运动</td><td><a href="https://arxiv.org/abs/2604.23264" target="_blank">MotionHiFlow: Text-to-motion via hierarchical flow matching</a><div class="qid">arXiv 2604.23264</div></td><td>2026-04<br><span class="qv">CVPR 2026</span></td><td>MotionHiFlow：层级流匹配做文生动作，多时间尺度兼顾文本对齐、物理合理与细节。</td></tr>
 <tr><td class="cat">物理与运动</td><td><a href="https://arxiv.org/abs/2603.13082" target="_blank">InterEdit: Navigating Text-Guided 3D Dyadic Human Motion Editing</a><div class="qid">arXiv 2603.13082</div></td><td>2026-03<br><span class="qv">ECCV 2026</span></td><td>InterEdit：文本引导的 3D 双人交互动作编辑，填补多人运动编辑的配对数据与交互建模空白。</td></tr>
-</table>
+</table></div>
 <h2 class="sec" id="s1">三、领域综述</h2>
 <div class="survey"><h2 id="s1">1. 一张图：四条 3D 路线，三条 4D 监督路线</h2>
 <p>3D 生成与 4D 生成不是两件事，而是同一条技术栈在不同维度上的展开。3D 侧解决"如何得到一个可渲染的三维表示"，4D 侧在此基础上再加"时间如何演化"。把 36 篇深度卡与 130 篇速览按监督信号与表征归类，可以得到下面这张全景图：</p>
@@ -333,14 +333,14 @@ footer{text-align:center;color:#90a4ae;font-size:11.5px;margin-top:34px}
 <p><b>判断</b>：原生 4D 是目前最像"基础模型"的路线——统一表示、统一训练、统一解码；但它依赖大规模 4D 数据（目前主要是合成动画），真实场景泛化、长序列计算开销、拓扑变化都还没有解决。它与前馈 4D 的边界正在模糊：GVF 也是"潜空间 + 前馈"，区别只在"是否端到端在 4D 数据上训练"。</p>
 
 <h2 id="s5">5. 方法对比：同一张表看清取舍</h2>
-<table>
+<div class="tscroll"><table>
 <tr><th>路线</th><th>代表工作</th><th>监督信号</th><th>4D 表征</th><th>生成方式</th><th>速度（作者报告）</th><th>主要短板</th></tr>
 <tr><td>SDS + 多先验</td><td>DreamGaussian4D / Animate124 / Consistent4D / 4D-fy / TC4D</td><td>2D/3D/视频扩散 score</td><td>HexPlane / 动态 NeRF / GS</td><td>逐资产优化</td><td>分钟到小时</td><td>慢、需调权重、运动幅度受限</td></tr>
 <tr><td>多视图视频扩散</td><td>4Diffusion / Diffusion4D / SV4D / 4Real / CAT4D</td><td>多视图视频扩散 + 重建</td><td>动态 NeRF / 4DGS</td><td>生成视频 + 逐资产重建</td><td>分钟级</td><td>短时长、低分辨率、视角一致性漂移</td></tr>
 <tr><td>前馈 4D</td><td>L4GM / 4DNeX / GVF Diffusion</td><td>大规模合成 4D 多视图监督</td><td>逐帧 3DGS / 变化场潜码</td><td>一次前向</td><td>约 1 秒（L4GM）</td><td>合成域差、遮挡/背面靠先验</td></tr>
 <tr><td>原生 4D</td><td>SS4D / TESLA</td><td>4D 数据端到端训练</td><td>结构化时空潜表示 → 4DGS</td><td>潜空间扩散/流</td><td>秒级到分钟级（视规模）</td><td>4D 数据稀缺、长时序计算、真实泛化</td></tr>
 <tr><td>4D 重建（非生成）</td><td>HexPlane / 4DGS / 4D-Rotor / SC-GS</td><td>多视图/单目视频光度</td><td>平面分解 / 4D 基元 / 稀疏控制</td><td>逐场景优化</td><td>训练分钟-小时；渲染实时</td><td>需采集、非生成、存储开销</td></tr>
-</table>
+</table></div>
 <p>注：速度均为论文作者在其硬件与设置下的报告值，不同工作不可直接横向比较；"4D 重建"列在此仅作为表征基线，不属于生成方法。</p>
 
 <h2 id="s6">6. 开源与落地：一条可执行的资产管线</h2>
@@ -383,7 +383,10 @@ footer{text-align:center;color:#90a4ae;font-size:11.5px;margin-top:34px}
   .cover{padding:34px 22px 28px;min-height:auto}
   .cover h1{font-size:27px}
   .cover .stat{min-width:calc(50% - 6px);padding:10px 14px}
-  table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .cover .cover-date{position:static;margin:0 0 14px;font-size:11.5px}
+  .cover .kicker{font-size:10.5px;letter-spacing:.18em;margin-bottom:14px}
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tscroll table{min-width:840px}
   .survey pre{max-width:100%}
   .figs figure{flex:1 1 100%;max-width:100%}
   #pdf-pill{right:12px;bottom:12px;padding:9px 14px;font-size:12px}

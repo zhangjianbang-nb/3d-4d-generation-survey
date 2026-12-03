@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Build the GitHub Pages entry (index.html) from the print report HTML."""
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -29,7 +30,10 @@ PILL = f"""
   .cover{{padding:34px 22px 28px;min-height:auto}}
   .cover h1{{font-size:27px}}
   .cover .stat{{min-width:calc(50% - 6px);padding:10px 14px}}
-  table{{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
+  .cover .cover-date{{position:static;margin:0 0 14px;font-size:11.5px}}
+  .cover .kicker{{font-size:10.5px;letter-spacing:.18em;margin-bottom:14px}}
+  .tscroll{{overflow-x:auto;-webkit-overflow-scrolling:touch}}
+  .tscroll table{{min-width:840px}}
   .survey pre{{max-width:100%}}
   .figs figure{{flex:1 1 100%;max-width:100%}}
   #pdf-pill{{right:12px;bottom:12px;padding:9px 14px;font-size:12px}}
@@ -39,10 +43,22 @@ PILL = f"""
 <a id="pdf-pill" href="{PDF}" download>下载 PDF <small>54 页 · 40 MB</small></a>
 """
 
+WIDE_TABLES = [
+    re.compile(r'(<table class="lo">.*?</table>)', re.S),
+    re.compile(r'(<table>.*?</table>)', re.S),
+]
+
+
+def wrap_wide_tables(h: str) -> str:
+    for rx in WIDE_TABLES:
+        h = rx.sub(lambda m: f'<div class="tscroll">{m.group(1)}</div>', h)
+    return h
+
 
 def main():
     h = SRC.read_text(encoding="utf-8")
     assert "</body>" in h
+    h = wrap_wide_tables(h)
     if 'rel="icon"' not in h:
         h = h.replace("</title>", "</title>"
                       f'<link rel="icon" href="{FAVICON}">', 1)
