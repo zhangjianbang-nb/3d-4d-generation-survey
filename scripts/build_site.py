@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Build the GitHub Pages entry (index.html) from the print report HTML."""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "REPORT_3D4D.html"
+OUT = ROOT / "index.html"
+PDF = "REPORT_3D4D.pdf"
+
+FAVICON = (
+    "data:image/svg+xml,"
+    "%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E"
+    "%3Crect width='64' height='64' rx='12' fill='%23141b52'/%3E"
+    "%3Ctext x='32' y='42' font-size='26' text-anchor='middle' fill='%23ffb300'"
+    " font-family='sans-serif' font-weight='bold'%3E3D%3C/text%3E%3C/svg%3E"
+)
+
+PILL = f"""
+<style>
+#pdf-pill{{position:fixed;right:18px;bottom:18px;z-index:99;display:flex;gap:8px;
+  align-items:center;background:#141b52;color:#fff;text-decoration:none;
+  padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  box-shadow:0 6px 20px rgba(20,27,82,.35);transition:transform .15s ease}}
+#pdf-pill:hover{{transform:translateY(-2px)}}
+#pdf-pill small{{font-weight:400;opacity:.75;font-size:11px}}
+@media print{{#pdf-pill{{display:none}}}}
+</style>
+<a id="pdf-pill" href="{PDF}" download>下载 PDF <small>54 页 · 40 MB</small></a>
+"""
+
+
+def main():
+    h = SRC.read_text(encoding="utf-8")
+    assert "</body>" in h
+    if 'rel="icon"' not in h:
+        h = h.replace("</title>", "</title>"
+                      f'<link rel="icon" href="{FAVICON}">', 1)
+    h = h.replace("</body>", PILL + "</body>", 1)
+    OUT.write_text(h, encoding="utf-8")
+    print("wrote", OUT.name, len(h), "bytes")
+
+
+if __name__ == "__main__":
+    main()

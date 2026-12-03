@@ -1,0 +1,152 @@
+{
+ "batch": 6,
+ "theme": "4D 生成：统一视频扩散 / 人体 4D / 原生 4D 生成（2024-2026）",
+ "notes": [
+  {
+   "id": "2407.17470",
+   "title": "SV4D: Dynamic 3D Content Generation with Multi-Frame and Multi-View Consistency",
+   "title_zh": "SV4D：多帧多视图一致的动态 3D 内容生成",
+   "inst": "Stability AI / Northeastern University",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "category": "4D-Gen-Video",
+   "importance": 9,
+   "one_line": "把“视频生成”与“新视角合成”合成一个统一隐视频扩散：给定单目参考视频，逐帧生成时序一致的新视角视频，再直接优化动态 NeRF（不做 SDS），并用 Objaverse 精选动态数据训练，成为 4D 生成的强基线。",
+   "core_idea": "不必分别训练视频模型和新视角模型：一个统一的隐视频扩散同时输出“每帧的多个新视角”，帧间与视角间一致性由模型自身保证；生成的多视图视频再作为直接监督重建 4D。",
+   "problem": "此前方法拼接分别训练的视频生成与新视角合成模型，时空一致性差；SDS 优化慢。",
+   "method": [
+    "统一隐视频扩散：输入单目参考视频，输出每帧的新视角视频，保持时间与视角一致",
+    "从 Objaverse 精选动态 3D 物体构建训练集",
+    "用生成的新视角视频直接优化隐式 4D 表示（动态 NeRF），避免 SDS"
+   ],
+   "training": "在精选动态 3D 数据上训练扩散模型；4D 重建为逐资产优化（较快）。",
+   "data": "Objaverse 精选动态物体。",
+   "results": "新视角视频合成与 4D 生成均达 SOTA（论文与用户研究）；NeurIPS 2024。",
+   "limitations": "(1) 依赖参考视频质量；(2) 动态 NeRF 几何精度有限；(3) 长视频/复杂遮挡仍难。",
+   "related": "SV3D、4Diffusion、Diffusion4D、L4GM、Vidu4D",
+   "open_source": "是（sv4d.github.io）"
+  },
+  {
+   "id": "2311.17061",
+   "title": "HumanGaussian: Text-Driven 3D Human Generation with Gaussian Splatting",
+   "title_zh": "HumanGaussian：用高斯泼溅做文本驱动 3D 人体生成",
+   "inst": "CUHK / 腾讯 AI Lab / 北京大学 / 香港大学 / NTU",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "category": "4D-Human",
+   "importance": 8.5,
+   "one_line": "用人体结构引导 3DGS 的自适应密度控制：RGB+depth 多模态 score 的 Structure-Aware SDS 同时优化外观与几何，退火负提示引导抑制过饱和，按高斯尺寸剪除漂浮物，高效生成细粒度文本 3D 人体，CVPR 2024。",
+   "core_idea": "3DGS 的周期性 grow/prune 天然适合被人体结构引导：用 RGB 与深度两路 score 共同决定高斯 densify/prune，同时用负提示退火解决 SDS 过饱和。",
+   "problem": "mesh 方法难建模配饰/褶皱等细拓扑；NeRF 方法高分辨率渲染慢且吃显存；SDS 过饱和与漂浮物。",
+   "method": [
+    "Structure-Aware SDS：RGB 与 depth 空间的多模态 score 联合蒸馏，指导高斯的致密化与剪枝",
+    "Annealed Negative Prompt Guidance：把 SDS 分解为更噪的生成 score 与更干净的分类型 score，缓解过饱和",
+    "Prune-only 阶段：按高斯尺寸剔除漂浮伪影，提升平滑度"
+   ],
+   "training": "逐资产优化，效率优于 NeRF 路线。",
+   "data": "文本 + 2D 扩散先验；无 3D 人体数据。",
+   "results": "高效生成细粒度几何与真实外观的 3D 人体；CVPR 2024。",
+   "limitations": "(1) 仍是逐资产优化；(2) 复杂姿态/手部细节有限；(3) 依赖人体结构先验的准确性。",
+   "related": "DreamWaltz、EVA3D、GaussianAvatar、SplattingAvatar",
+   "open_source": "是（alvinliu0.github.io/projects/HumanGaussian）"
+  },
+  {
+   "id": "2312.02134",
+   "title": "GaussianAvatar: Towards Realistic Human Avatar Modeling from a Single Video via Animatable 3D Gaussians",
+   "title_zh": "GaussianAvatar：用可动画 3D 高斯从单视频建模真实人体化身",
+   "inst": "哈尔滨工业大学 / 北京师范大学 / 清华大学 / 鹏城实验室",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "category": "4D-Human",
+   "importance": 8.5,
+   "one_line": "用可动画 3D 高斯显式表示人体：动态外观网络 + 可优化特征张量建模姿态相关外观，配可微运动条件实现单视频下运动与外观联合优化，兼顾外观质量与渲染效率。",
+   "core_idea": "把人体表示为随姿态变形的高斯基元集合；姿态相关的外观（褶皱、阴影）由动态外观网络与可优化特征张量学出；运动条件可微，因此能与外观一起从单视频联合优化。",
+   "problem": "单目视频下人体运动估计不准，外观与运动难以解耦；NeRF 类化身渲染慢。",
+   "method": [
+    "可动画 3D 高斯：显式表示不同姿态与服装风格下的人体",
+    "动态外观网络 + 可优化特征张量：学习 motion-to-appearance 映射（姿态相关外观）",
+    "可微运动条件：建模时联合优化运动与外观，缓解单目运动估计误差"
+   ],
+   "training": "单视频逐人优化；公开数据集与自采集数据验证。",
+   "data": "单目人体视频（公开 + 自采集）。",
+   "results": "外观质量与渲染效率优于同期人体化身方法。",
+   "limitations": "(1) 宽松衣物泛化到新姿态有伪影；(2) 依赖 SMPL 类人体模型；(3) 单视频覆盖姿态有限。",
+   "related": "Animatable Gaussians、SplattingAvatar、ExAvatar、HumanGaussian",
+   "open_source": "是（huliangxiao.github.io/GaussianAvatar）"
+  },
+  {
+   "id": "2507.23785",
+   "title": "Gaussian Variation Field Diffusion for High-fidelity Video-to-4D Synthesis",
+   "title_zh": "高斯变化场扩散：高保真视频到 4D 合成",
+   "inst": "中国科学技术大学 / Microsoft Research Asia",
+   "year": 2025,
+   "venue": "ICCV 2025",
+   "category": "4D-Gen-FF",
+   "importance": 9,
+   "one_line": "用 4D Mesh→GS 变分场 VAE 把 canonical 高斯及其时序变化压进紧凑潜空间（无需逐实例拟合），再训练时序感知 DiT 以视频 + canonical GS 为条件生成变化场，视频→4D 质量与泛化显著提升，ICCV 2025。",
+   "core_idea": "直接对 4D 扩散代价太高；改为“canonical 高斯 + 变化场”的两段式：VAE 把动画数据里的高斯变化压成潜码，扩散模型只在潜空间学变化场。",
+   "problem": "直接 4D 扩散数据构造成本高、维度高（形状+外观+运动联合表示）；逐实例拟合 VAE 不可扩展。",
+   "method": [
+    "Direct 4D Mesh-to-GS Variation Field VAE：直接从 3D 动画数据编码 canonical GS 与时序变化，无需逐实例拟合，压成紧凑潜空间",
+    "时序感知 Diffusion Transformer：以输入视频与 canonical GS 为条件，在潜空间生成高斯变化场",
+    "在 Objaverse 精选可动画物体上训练"
+   ],
+   "training": "在合成可动画 3D 数据上训练；推理为前馈式生成。",
+   "data": "Objaverse 精选可动画 3D 物体。",
+   "results": "生成质量优于现有方法；仅用合成数据训练也能泛化到真实视频输入。",
+   "limitations": "(1) 依赖 canonical GS 的质量；(2) 合成训练数据的域差导致真实场景外观偏简化；(3) 长序列/大拓扑变化仍难。",
+   "related": "L4GM、SV4D、4DNeX、SS4D、TESLA",
+   "open_source": "是（gvfdiffusion.github.io）"
+  },
+  {
+   "id": "2512.14284",
+   "title": "SS4D: Native 4D Generative Model via Structured Spacetime Latents",
+   "title_zh": "SS4D：用结构化时空潜表示的原生 4D 生成模型",
+   "inst": "香港中文大学 / 上海 AI Lab",
+   "year": 2025,
+   "venue": "ACM TOG (SIGGRAPH Asia 2025)",
+   "category": "4D-Gen-Native",
+   "importance": 9.5,
+   "one_line": "把 TRELLIS 的结构化 3D 潜表示沿时间轴扩展成“结构化时空潜表示”，加时序层/4D 位置编码与因子化 4D 卷积压缩长序列，直接在 4D 数据上训练原生 4D 生成器，单目视频→高质量动态 3D，ToG/SIGGRAPH Asia 2025。",
+   "core_idea": "与其在 3D/视频生成模型上做后处理优化，不如直接在 4D 数据上训练生成器；关键是复用预训练 3D 模型的空间一致性，再用时序层与时间压缩获得时间一致性。",
+   "problem": "4D 训练数据稀缺；直接在 4D 上训练难以兼顾空间一致性与长时序效率。",
+   "method": [
+    "以预训练单图→3D 模型（TRELLIS）为基础，保留强空间一致性",
+    "时序层 + 4D 位置编码：跨帧推理，强制时间一致性",
+    "因子化 4D 卷积 + 时间下采样块：压缩潜序列，支持长视频高效训练/推理",
+    "渐进训练 + 随机掩码：提升对遮挡与运动模糊的鲁棒性"
+   ],
+   "training": "在 4D 数据（ObjaverseDy、Consistent4D 等）上端到端训练；单目视频条件生成。",
+   "data": "ObjaverseDy、Consistent4D 等合成 4D 数据。",
+   "results": "在合成与真实数据上时空一致性与质量显著优于 SOTA；效率高。",
+   "limitations": "(1) 非完全端到端，训练效率受影响；(2) 主要在合成数据上训练，真实输入外观偏简化；(3) 长时序仍受压缩率限制。",
+   "related": "TRELLIS、TESLA、GVF Diffusion、4DNeX",
+   "open_source": "是"
+  },
+  {
+   "id": "2611.37387",
+   "title": "TESLA: Native 4D Gaussian Splatting Generation with Temporally Structured Latents",
+   "title_zh": "TESLA：用时序结构化潜表示的原生 4D 高斯生成",
+   "inst": "清华大学软件学院 / 快手科技",
+   "year": 2026,
+   "venue": "NeurIPS 2026",
+   "category": "4D-Gen-Native",
+   "importance": 9.5,
+   "one_line": "把 4D 生成解耦为“时序几何”与“外观”两段：时序结构化潜表示先建立粗几何骨架，再条件生成细粒度外观，原生 4DGS 解码器直接输出 4D 高斯，任意视角/时刻可渲染，NeurIPS 2026。",
+   "core_idea": "4D 的难点是几何演化与外观动态耦合；先把“结构怎么随时间变”（粗时序几何）与“表面长什么样”（细外观）解耦，再用原生 4DGS 解码器把时序特征直接变成 4D 高斯。",
+   "problem": "现有 4D 生成多靠“生成新视角视频再重建”，跨视图/跨时间一致性差；原生 4D 扩散难在时空耦合与计算量。",
+   "method": [
+    "时序结构化潜表示：解耦时序几何与外观生成",
+    "先建立捕获基本结构动态的粗时序几何，再以其为几何骨架条件生成细粒度外观",
+    "原生 4DGS 解码器：直接把时序特征转成 4D 高斯表示，支持任意视角/时刻灵活渲染",
+    "在精选动画序列上训练"
+   ],
+   "training": "在大量精选动画序列上训练；前馈式生成。",
+   "data": "精选动画序列（合成 4D 数据）。",
+   "results": "在动画生成与 4DGS 合成基准上优于现有基线，时序一致性更好；NeurIPS 2026。",
+   "limitations": "(1) 训练数据以合成动画为主，真实场景泛化待验证；(2) 几何骨架分辨率限制细节；(3) 长序列计算开销仍大。",
+   "related": "SS4D、GVF Diffusion、4DNeX、L4GM、4DGS",
+   "open_source": "项目页 weiqi-zhang.github.io/TESLA"
+  }
+ ]
+}

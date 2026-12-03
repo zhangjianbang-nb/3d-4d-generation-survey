@@ -1,0 +1,150 @@
+{
+ "batch": 1,
+ "theme": "3D 生成：SDS / 2D-lifting 时代（2022-2023）",
+ "notes": [
+  {
+   "id": "2209.14988",
+   "title": "DreamFusion: Text-to-3D using 2D Diffusion",
+   "title_zh": "DreamFusion：用 2D 扩散做文本到 3D",
+   "inst": "Google Research / UC Berkeley",
+   "year": 2022,
+   "venue": "arXiv (2022)",
+   "category": "3D-SDS",
+   "importance": 10,
+   "one_line": "首次证明预训练 2D 文生图扩散模型可当 3D 先验：SDS 让随机初始化的 NeRF 在无任何 3D 数据下从文本生成可多视角渲染的 3D 资产，开启 2D-lifting 范式。",
+   "core_idea": "把 2D 扩散模型的 score 当作 3D 优化的梯度来源（概率密度蒸馏）：渲染 3D→加噪→U-Net 去噪→把残差反传到 3D 参数，3D 生成退化为逐样本优化问题。",
+   "problem": "(1) 3D 标注数据稀缺，无法直接训练 3D 扩散模型；(2) 缺乏高效可微的 3D 去噪架构。",
+   "method": [
+    "SDS 损失：对渲染图 x=g(θ) 加噪得 x_t，用固定 2D U-Net 预测噪声 ε̂，梯度取 E[w(t)(ε̂−ε)∂x/∂θ]，刻意省略 U-Net Jacobian 项以稳定优化",
+    "每个迭代随机采样相机视角与光照，NeRF（mip-NeRF 360 架构）从随机初始化开始优化",
+    "使用很高 CFG 权重（ω 最高到 100），利用 3D 优化的有界输出避免图像采样的伪影"
+   ],
+   "training": "单资产逐样本优化，不训练任何 3D 网络，不修改 2D 扩散模型；A100 上约 1.5 小时/资产。",
+   "data": "无 3D 训练数据；2D 先验来自 Imagen（冻结）。",
+   "results": "文本→可任意视角渲染、可重打光、可合成进 3D 环境的 NeRF；用户研究中明显优于 CLIP-Mesh 等早期方法。",
+   "limitations": "(1) 小时级优化，难以实用；(2) 过饱和、过平滑；(3) 多面（Janus）问题：同一物体在不同视角重复出现；(4) 随机种子间多样性低。",
+   "related": "Magic3D、ProlificDreamer、DreamGaussian、MVDream、threestudio 复现生态",
+   "open_source": "官方未开源；社区以 threestudio 等框架复现"
+  },
+  {
+   "id": "2211.10440",
+   "title": "Magic3D: High-Resolution Text-to-3D Content Creation",
+   "title_zh": "Magic3D：高分辨率文本到 3D 内容生成",
+   "inst": "NVIDIA",
+   "year": 2022,
+   "venue": "CVPR 2023 (Highlight)",
+   "category": "3D-SDS",
+   "importance": 9,
+   "one_line": "两阶段 coarse-to-fine：低分辨率扩散 + hash-grid NeRF 出粗模，再切到 DMTet mesh 用高分辨率 latent 扩散精修，40 分钟产出带纹理 mesh，比 DreamFusion 快 2 倍且分辨率更高。",
+   "core_idea": "分辨率分层 + 表征切换（NeRF→mesh）：粗阶段用便宜的低分辨率监督找结构，细阶段用高分辨率 latent 扩散在可微 mesh 渲染器上补细节。",
+   "problem": "DreamFusion 的两大瓶颈：(a) NeRF 优化极慢；(b) 低分辨率图像空间监督导致 3D 模型细节差。",
+   "method": [
+    "Stage 1：Instant NGP 稀疏 hash grid NeRF，64×64 低分辨率扩散先验，快速得到粗几何",
+    "Stage 2：从粗 NeRF 提取 DMTet 表示，配可微光栅化渲染器，用 512×512 Stable Diffusion latent 先验优化纹理与几何",
+    "支持基于 prompt 的 3D 编辑：以低分辨率模型为输入，换文本后继续微调"
+   ],
+   "training": "逐资产两阶段优化；40 分钟/资产（DreamFusion 约 1.5 小时）。",
+   "data": "无 3D 训练数据；2D 先验为 eDiff-I（粗阶段）与 Stable Diffusion（细阶段）。",
+   "results": "高分辨率带纹理 mesh；用户研究 61.7% 偏好 Magic3D 胜过 DreamFusion；CVPR 2023 highlight。",
+   "limitations": "(1) 仍是分钟级优化；(2) 依赖 DMTet 的拓扑与分辨率；(3) Janus 多面问题未根治；(4) 纹理需烘焙到 mesh。",
+   "related": "DreamFusion、ProlificDreamer、Fantasia3D、DreamGaussian",
+   "open_source": "官方未开源完整训练代码；社区复现见于 threestudio"
+  },
+  {
+   "id": "2305.16213",
+   "title": "ProlificDreamer: High-Fidelity and Diverse Text-to-3D Generation with Variational Score Distillation",
+   "title_zh": "ProlificDreamer：用变分分数蒸馏做高保真多样文本到 3D",
+   "inst": "清华大学 (BNRist / 清华-博世联合 ML 中心)",
+   "year": 2023,
+   "venue": "NeurIPS 2023 (Spotlight)",
+   "category": "3D-SDS",
+   "importance": 9.5,
+   "one_line": "把 3D 参数视为随机变量做粒子变分推断（VSD），在理论上解释并修复 SDS 的过饱和、过平滑与低多样性，512² NeRF 与精细 mesh 达到照片级。",
+   "core_idea": "SDS 只是 VSD 的单粒子特例：用一组 3D 粒子近似后验分布，并用随粒子更新的 score 估计（LoRA 微调扩散）替代固定 2D score，从而得到正确的更新方向。",
+   "problem": "SDS 存在过饱和、过平滑、低多样性；且 CFG 权重过大或过小都会产生差样本。",
+   "method": [
+    "粒子变分框架：维护多个 3D 参数粒子，交替优化粒子与一个 LoRA 微调的扩散 score（近似当前 3D 分布）",
+    "证明 SDS 等价于 VSD 在单粒子、固定 score 下的退化情形，从而解释其偏差",
+    "配套工程设计：蒸馏时间调度、密度初始化；CFG 用常规 7.5 即可"
+   ],
+   "training": "逐资产优化，需额外训练/更新 LoRA score；生成耗时小时级。",
+   "data": "无 3D 数据；2D 先验 Stable Diffusion。",
+   "results": "512×512 高保真 NeRF，能表现烟雾、水滴等复杂效应；由 NeRF 初始化再用 VSD 微调的 mesh 细节丰富、照片级。",
+   "limitations": "生成需数小时，远慢于图像扩散；计算与显存开销大。",
+   "related": "SDS (DreamFusion)、ISM (LucidDreamer)、Diffusion-TS、RichDreamer",
+   "open_source": "是（项目页 ml.cs.tsinghua.edu.cn/prolificdreamer）"
+  },
+  {
+   "id": "2309.16653",
+   "title": "DreamGaussian: Generative Gaussian Splatting for Efficient 3D Content Creation",
+   "title_zh": "DreamGaussian：用生成式高斯泼溅做高效 3D 内容生成",
+   "inst": "北京大学 / NTU S-Lab / 百度",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "category": "3D-SDS",
+   "importance": 9,
+   "one_line": "用 3D Gaussian Splatting 替代 NeRF 做 SDS：渐进 densify 比 occupancy pruning 收敛快得多，配套 mesh 提取 + UV 纹理精修，单图 2 分钟出带纹理 mesh（约 10 倍加速）。",
+   "core_idea": "生成式 3DGS：把 SDS 优化对象换成显式高斯基元，利用其快速收敛与显式结构，把“生成”和“mesh 交付”解耦成两段。",
+   "problem": "SDS 逐样本优化慢，NeRF 体素密度收敛慢，生成结果难以直接变成下游可用的 mesh。",
+   "method": [
+    "3DGS 参数化 + 渐进 densify/prune：实验显示比 NeRF 的 occupancy pruning 收敛显著更快",
+    "3DGS→mesh：用深度/法线引导的网格提取，把高斯场转成三角网格",
+    "UV 空间纹理精修：在 mesh 上做可微渲染 + SDS 微调，提升纹理细节"
+   ],
+   "training": "单图/文本 2 分钟级优化（单卡）；无需 3D 训练数据。",
+   "data": "无 3D 数据；2D 先验 Stable Diffusion（文本路径先生成图再 image-to-3D）。",
+   "results": "高质量带纹理 mesh，约 10 倍加速于同期方法；image-to-3D 与 text-to-3D 均可用。",
+   "limitations": "(1) 背面与遮挡区域质量差；(2) Janus 多面问题；(3) 纹理分辨率受限；(4) 依赖输入视图质量。",
+   "related": "DreamFusion、GSGen、LucidDreamer、GaussianDreamer",
+   "open_source": "是（dreamgaussian.github.io）"
+  },
+  {
+   "id": "2311.11284",
+   "title": "LucidDreamer: Towards High-Fidelity Text-to-3D Generation via Interval Score Matching",
+   "title_zh": "LucidDreamer：用区间分数匹配做高保真文本到 3D",
+   "inst": "HKUST(GZ) / HKUST / 之江实验室 / 浙江大学",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "category": "3D-SDS",
+   "importance": 8.5,
+   "one_line": "指出 SDS 的更新方向不一致是过平滑的根因，提出确定性扩散轨迹上的区间分数匹配（ISM），配合 3DGS 在质量与训练效率上超过同期 SDS 方法。",
+   "core_idea": "用 DDIM 确定性轨迹构造“伪真值”，以区间两端 score 之差作为 3D 更新方向，抵消 SDS 随机噪声采样带来的方向抖动。",
+   "problem": "SDS 每次随机采样噪声与时间步，导致对同一 3D 模型的更新方向不一致，产生过平滑。",
+   "method": [
+    "确定性扩散轨迹：固定 DDIM 路径，减少随机性",
+    "区间分数匹配（ISM）：取轨迹上两个时间点的 score 差作为更新方向，形成更一致的伪真值",
+    "3D Gaussian Splatting 作为 3D 表征，提升渲染与收敛效率"
+   ],
+   "training": "逐资产优化；3DGS 表征带来更高训练效率。",
+   "data": "无 3D 数据；2D 先验 Stable Diffusion。",
+   "results": "在质量与训练效率上优于同期 SDS 方法（论文称 largely outperforms SOTA）。",
+   "limitations": "仍是逐样本优化；复杂场景/多物体能力有限；继承 3DGS 的视角相关伪影。",
+   "related": "SDS、VSD、DreamGaussian、GSGen",
+   "open_source": "是（GitHub）"
+  },
+  {
+   "id": "2308.16512",
+   "title": "MVDream: Multi-view Diffusion for 3D Generation",
+   "title_zh": "MVDream：面向 3D 生成的多视图扩散",
+   "inst": "ByteDance / UC San Diego",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "category": "3D-MVDiff",
+   "importance": 9.5,
+   "one_line": "在 2D 图像与 3D 渲染多视图混合数据上训练多视图扩散模型，把“多视图一致性”变成可泛化的 3D 先验，SDS 稳定性与质量显著提升，并支持少样本多视图 DreamBooth。",
+   "core_idea": "多视图扩散模型本身就是一个与 3D 表征无关的通用 3D 先验：只要生成的四个视角彼此一致，就能作为 SDS 的 score 指导任意 3D 表示。",
+   "problem": "2D-lifting 方法只用单视图 2D 先验，缺少跨视图约束，导致 Janus 多面与几何不一致。",
+   "method": [
+    "多视图扩散：一次生成同一物体的多个视角，视图间通过 shared self-attention 交互",
+    "混合训练：大规模 2D 图像（保泛化）+ 3D 渲染多视图（保一致性）",
+    "作为 SDS 的 score function 指导 NeRF/3DGS 优化；另支持少样本多视图 DreamBooth 个性化"
+   ],
+   "training": "在 2D+3D 混合数据上微调预训练文生图扩散；3D 渲染数据来自 Objaverse 等。",
+   "data": "2D 图文对 + Objaverse 渲染多视图。",
+   "results": "多视图一致性优于 Zero123-XL；SDS 生成更稳定、质量更高；个性化 3D 生成可用少量 2D 示例。",
+   "limitations": "(1) 多视图数量固定（4 视角），大范围视角外推有限；(2) 依赖 3D 渲染数据的质量与覆盖；(3) 生成仍需逐资产优化。",
+   "related": "Zero-1-to-3、SyncDreamer、Wonder3D、MVDream 后续 (RichDreamer 等)",
+   "open_source": "是（MV-Dream.github.io）"
+  }
+ ]
+}

@@ -1,0 +1,539 @@
+{
+ "2209.14988": {
+  "aff_lines": [
+   "Google Research, 2 UC Berkeley",
+   "{pooleb, barron, bmild}@google.com, ajayj@berkeley.edu",
+   "vent these limitations by using a pretrained 2D text-to-image diffusion model to"
+  ],
+  "authors": [
+   "Ben Poole",
+   "Ajay Jain",
+   "Jonathan T. Barron",
+   "Ben Mildenhall"
+  ]
+ },
+ "2211.10440": {
+  "aff_lines": [
+   "NVIDIA Corporation",
+   "https://research.nvidia.com/labs/dir/magic3d",
+   "text-to-3D synthesis results. However, the method has two in- and massive amounts of compute. In contrast, 3D content",
+   "herent limitations: (a) extremely slow optimization of NeRF generation has progressed at a much slower pace. Existing"
+  ],
+  "authors": [
+   "Chen-Hsuan Lin",
+   "Jun Gao",
+   "Luming Tang",
+   "Towaki Takikawa",
+   "Xiaohui Zeng",
+   "Xun Huang",
+   "Karsten Kreis",
+   "Sanja Fidler"
+  ]
+ },
+ "2301.09632": {
+  "aff_lines": [
+   "University of Michigan, Ann Arbor"
+  ],
+  "authors": [
+   "Ang Cao",
+   "Justin Johnson"
+  ]
+ },
+ "2303.11328": {
+  "aff_lines": [
+   "Columbia University 2 Toyota Research Institute",
+   "Figure 1: Given a single RGB image of an object, we present Zero-1-to-3, a method to synthesize an image from a specified"
+  ],
+  "authors": [
+   "Ruoshi Liu",
+   "Rundi Wu",
+   "Basile Van Hoorick",
+   "Pavel Tokmakov",
+   "Sergey Zakharov",
+   "Carl Vondrick"
+  ]
+ },
+ "2303.11989": {
+  "aff_lines": [
+   "Technical University of Munich 2 University of Michigan"
+  ],
+  "authors": [
+   "Lukas Höllein",
+   "Ang Cao",
+   "Andrew Owens",
+   "Justin Johnson",
+   "Matthias Nießner"
+  ]
+ },
+ "2305.16213": {
+  "aff_lines": [
+   "Dept. of Comp. Sci. & Tech., BNRist Center, Tsinghua-Bosch Joint ML Center,",
+   "Tsinghua University; 2 Gaoling School of Artificial Intelligence, Renmin University of China,",
+   "Beijing Key Laboratory of Big Data Management and Analysis Methods, Beijing, China",
+   "ShengShu, Beijing, China; 4 Pazhou Laboratory (Huangpu), Guangzhou, China"
+  ],
+  "authors": [
+   "Zhengyi Wang",
+   "Cheng Lu",
+   "Yikai Wang",
+   "Fan Bao",
+   "Chongxuan Li",
+   "Hang Su",
+   "Jun Zhu"
+  ]
+ },
+ "2306.16928": {
+  "aff_lines": [
+   "UC San Diego 2 UCLA 3 Cornell University 4 Zhejiang University 5 IIT Madras 6 Adobe",
+   "extensive knowledge of our natural world. Many existing methods solve this"
+  ],
+  "authors": [
+   "Minghua Liu",
+   "Chao Xu",
+   "Haian Jin",
+   "Linghao Chen",
+   "Mukund Varma T",
+   "Zexiang Xu",
+   "Hao Su"
+  ]
+ },
+ "2308.16512": {
+  "aff_lines": [
+   "ByteDance, USA, 2 University of California, San Diego",
+   "{yichun.shi,peng.wang,kejie.li,xiao.yang}@bytedance.com"
+  ],
+  "authors": [
+   "Yichun Shi",
+   "Peng Wang",
+   "Jianglong Ye",
+   "Mai Long",
+   "Kejie Li",
+   "Xiao Yang"
+  ]
+ },
+ "2309.16653": {
+  "aff_lines": [
+   "National Key Laboratory of General AI, School of IST, Peking University",
+   "S-Lab, Nanyang Technological University 3 Baidu Inc."
+  ],
+  "authors": [
+   "Jiaxiang Tang",
+   "Jiawei Ren",
+   "Hang Zhou",
+   "Ziwei Liu",
+   "Gang Zeng"
+  ]
+ },
+ "2310.10642": {
+  "aff_lines": [
+   "Fudan University",
+   "https://fudan-zvg.github.io/4d-gaussian-splatting",
+   "advancements in neural implicit models, limitations persist: (i) Inadequate Scene",
+   "Structure: Existing methods struggle to reveal the spatial and temporal structure"
+  ],
+  "authors": [
+   "Zeyu Yang",
+   "Hongye Yang",
+   "Zijie Pan",
+   "Li Zhang"
+  ]
+ },
+ "2311.02848": {
+  "aff_lines": [
+   "CASIA, 2 Nanjin University, 3 Fudan University",
+   "jiangyanqin2021@ia.ac.cn, lizhangfd@fudan.edu.cn,"
+  ],
+  "authors": [
+   "Yanqin Jiang",
+   "Li Zhang",
+   "Jin Gao",
+   "Weimin Hu",
+   "Yao Yao"
+  ]
+ },
+ "2311.04400": {
+  "aff_lines": [
+   "Adobe Research 2 Australian National Univeristy",
+   "{kaiz,jigu,sbi,yazhou,diliu,fengl,sunkaval,bui,hatan}@adobe.com",
+   "many previous methods that are trained on small-scale datasets such as ShapeNet"
+  ],
+  "authors": [
+   "Yicong Hong",
+   "Kai Zhang",
+   "Jiuxiang Gu",
+   "Sai Bi",
+   "Yang Zhou",
+   "Difan Liu",
+   "Feng Liu",
+   "Kalyan Sunkavalli"
+  ]
+ },
+ "2311.11284": {
+  "aff_lines": [
+   "HKUST (GZ) 2 HKUST 3 Zhejiang Lab 4 Zhejiang University",
+   "yliang982@connect.hkust-gz.edu.cn xin.yang@connect.ust.hk jlin695@hkust-gz.edu.cn",
+   "hli736@connect.hkust-gz.edu.cn xgxu@zhejianglab.com yingcongchen@ust.hk"
+  ],
+  "authors": [
+   "Yixun Liang",
+   "Xin Yang",
+   "Jiantao Lin",
+   "Haodong Li",
+   "Xiaogang Xu",
+   "Yingcong Chen"
+  ]
+ },
+ "2311.14603": {
+  "aff_lines": [
+   "National University of Singapore",
+   "The University of Hong Kong",
+   "The Hong Kong University of Science and Technology"
+  ],
+  "authors": [
+   "Yuyang Zhao",
+   "Zhiwen Yan",
+   "Enze Xie",
+   "Lanqing Hong",
+   "Zhenguo Li",
+   "Gim Hee Lee"
+  ]
+ },
+ "2311.17061": {
+  "aff_lines": [
+   "CUHK 2 Tencent AI Lab 3 PKU 4 HKU 5 NTU"
+  ],
+  "authors": [
+   "Xian Liu",
+   "Xiaohang Zhan",
+   "Jiaxiang Tang",
+   "Ying Shan",
+   "Gang Zeng",
+   "Dahua Lin",
+   "Xihui Liu",
+   "Ziwei Liu"
+  ]
+ },
+ "2311.17984": {
+  "aff_lines": [
+   "University of Toronto 2 Vector Institute 3 KAUST 4 Snap Inc. 5 Stanford University 6 University of Michigan 7 SFU 8 Google"
+  ],
+  "authors": [
+   "Sherwin Bahmani",
+   "Ivan Skorokhodov",
+   "Victor Rong",
+   "Gordon Wetzstein",
+   "Leonidas Guibas",
+   "Peter Wonka",
+   "Sergey Tulyakov",
+   "Jeong Joon Park"
+  ]
+ },
+ "2312.02134": {
+  "aff_lines": [
+   "Harbin Institute of Technology 2 Beijing Normal University",
+   "Tsinghua University 4 Peng Cheng Laboratory",
+   "{lx.hu, s.zhang}@hit.edu.cn, zhanghongwen@bnu.edu.cn, yx-z19@mails.tsinghua.edu.cn",
+   "{bzhou22, liuboning}@mail.tsinghua.edu.cn, nieliqiang@gmail.com"
+  ],
+  "authors": [
+   "Liangxiao Hu",
+   "Hongwen Zhang",
+   "Yuxiang Zhang",
+   "Boyao Zhou",
+   "Boning Liu",
+   "Shengping Zhang",
+   "Liqiang Nie"
+  ]
+ },
+ "2312.14937": {
+  "aff_lines": [
+   "The University of Hong Kong 2 VAST 3 Zhejiang University"
+  ],
+  "authors": [
+   "Yi-Hua Huang",
+   "Yang-Tian Sun",
+   "Ziyi Yang",
+   "Xiaoyang Lyu",
+   "Yan-Pei Cao",
+   "Xiaojuan Qi"
+  ]
+ },
+ "2312.17142": {
+  "aff_lines": [
+   "S-Lab, Nanyang Technological University 2 Shanghai AI Laboratory",
+   "Peking University 4 University of Michigan"
+  ],
+  "authors": [
+   "Jiawei Ren",
+   "Liang Pan",
+   "Jiaxiang Tang",
+   "Chi Zhang",
+   "Ang Cao",
+   "Gang Zeng",
+   "Ziwei Liu"
+  ]
+ },
+ "2402.03307": {
+  "aff_lines": [
+   "Peking University",
+   "Princeton University",
+   "Peking University",
+   "mjdyx@pku.edu.cn fwei@princeton.edu State Key Laboratory of General AI"
+  ],
+  "authors": [
+   "Yuanxing Duan",
+   "Fangyin Wei",
+   "Qiyu Dai",
+   "Yuhang He",
+   "Wenzheng Chen",
+   "Baoquan Chen"
+  ]
+ },
+ "2403.02151": {
+  "aff_lines": [
+   "Dmitry Tochilkin1 David Pankratz1 Zexiang Liu2 Zixuan Huang1 Adam Letts1",
+   "This technical report introduces TripoSR, a 3D recon- Code: https://github.com/VAST-AI-Research/Tr"
+  ],
+  "authors": [
+   "Dmitry Tochilkin",
+   "David Pankratz",
+   "Zexiang Liu",
+   "Zixuan Huang",
+   "Adam Letts",
+   "Yangguang Li",
+   "Ding Liang",
+   "Christian Laforte"
+  ]
+ },
+ "2403.17920": {
+  "aff_lines": [
+   "University of Toronto 2 Vector Institute 3 Snap Inc. 4 CUHK 5 Stanford",
+   "NTU 7 HKU 8 University of Michigan 9 SFU 10 Google DeepMind"
+  ],
+  "authors": [
+   "Sherwin Bahmani",
+   "Xian Liu",
+   "Wang Yifan",
+   "Ivan Skorokhodov",
+   "Victor Rong",
+   "Ziwei Liu",
+   "Xihui Liu",
+   "Jeong Joon Park"
+  ]
+ },
+ "2404.07191": {
+  "aff_lines": [
+   "ARC Lab, Tencent PCG 2 ShanghaiTech University",
+   "https://github.com/TencentARC/InstantMesh"
+  ],
+  "authors": [
+   "Jiale Xu",
+   "Weihao Cheng",
+   "Yiming Gao",
+   "Xintao Wang",
+   "Shenghua Gao",
+   "Ying Shan"
+  ]
+ },
+ "2405.16645": {
+  "aff_lines": [
+   "University of Toronto, 2 Beijing Jiaotong University,",
+   "University of Texas at Austin, 4 University of Cambridge"
+  ],
+  "authors": [
+   "Hanwen Liang",
+   "Yuyang Yin",
+   "Dejia Xu",
+   "Hanxue Liang",
+   "Zhangyang Wang",
+   "Konstantinos N. Plataniotis",
+   "Yao Zhao",
+   "Yunchao Wei"
+  ]
+ },
+ "2405.20674": {
+  "aff_lines": [
+   "Beihang University 2 Shanghai AI Laboratory 3 The University of Hong Kong",
+   "{zhyzhy,yhwang}@buaa.edu.cn 2 {chenxinyuan,wangyaohui,qiaoyu}@pjlab.org.cn",
+   "xihuiliu@eee.hku.hk"
+  ],
+  "authors": [
+   "Haiyu Zhang",
+   "Xinyuan Chen",
+   "Yaohui Wang",
+   "Xihui Liu",
+   "Yunhong Wang",
+   "Yu Qiao"
+  ]
+ },
+ "2406.07472": {
+  "aff_lines": [
+   "Snap Inc. 2 Carnegie Mellon University",
+   "Project page: https://snap-research.github.io/4Real/"
+  ],
+  "authors": [
+   "Heng Yu",
+   "Chaoyang Wang",
+   "Peiye Zhuang",
+   "Willi Menapace",
+   "Aliaksandr Siarohin",
+   "Junli Cao",
+   "Laszlo A Jeni",
+   "Sergey Tulyakov"
+  ]
+ },
+ "2406.10163": {
+  "aff_lines": [
+   "S-Lab, Nanyang Technological University 2 Shanghai AI Lab",
+   "Fudan University 4 Peking University 5 University of Chinese Academy of Sciences",
+   "SenseTime Research 7 Stepfun 8 Westlake University"
+  ],
+  "authors": [
+   "Yiwen Chen",
+   "Tong He",
+   "Di Huang",
+   "Weicai Ye",
+   "Sijin Chen",
+   "Jiaxiang Tang",
+   "Xin Chen",
+   "Zhongang Cai"
+  ]
+ },
+ "2406.10324": {
+  "aff_lines": [
+   "NVIDIA University of Toronto University of Cambridge MIT S-Lab, Nanyang Technological University",
+   "Project page: https://research.nvidia.com/labs/toronto-ai/l4gm"
+  ],
+  "authors": [
+   "Jiawei Ren",
+   "Kevin Xie",
+   "Ashkan Mirzaei",
+   "Hanxue Liang",
+   "Xiaohui Zeng",
+   "Karsten Kreis",
+   "Ziwei Liu",
+   "Antonio Torralba"
+  ]
+ },
+ "2407.17470": {
+  "aff_lines": [
+   "Stability AI 2 Northeastern University",
+   "methods that rely on separately trained generative models for video generation"
+  ],
+  "authors": [
+   "Yiming Xie",
+   "Chun-Han Yao",
+   "Vikram Voleti",
+   "Huaizu Jiang",
+   "Varun Jampani"
+  ]
+ },
+ "2409.12957": {
+  "aff_lines": [
+   "3DTopia-XL: Scaling High-quality 3D Asset Generation via Primitive Diffusion",
+   "S-Lab, Nanyang Technological University 2 Peking University",
+   "Shanghai AI Laboratory 4 The Chinese University of Hong Kong"
+  ],
+  "authors": [
+   "Zhaoxi Chen",
+   "Jiaxiang Tang",
+   "Yuhao Dong",
+   "Ziang Cao",
+   "Fangzhou Hong",
+   "Yushi Lan",
+   "Tengfei Wang",
+   "Haozhe Xie"
+  ]
+ },
+ "2412.01506": {
+  "aff_lines": [
+   "Tsinghua University 2 USTC 3 Microsoft Research",
+   "https://github.com/Microsoft/TRELLIS"
+  ],
+  "authors": [
+   "Jianfeng Xiang",
+   "Zelong Lv",
+   "Sicheng Xu",
+   "Yu Deng",
+   "Ruicheng Wang",
+   "Bowen Zhang",
+   "Dong Chen",
+   "Xin Tong"
+  ]
+ },
+ "2412.20720": {
+  "aff_lines": [
+   "4D Primitives",
+   "Fudan University, 200433, Shanghai, China.",
+   "University of Surrey, GU2 7XH, Guildford, UK.",
+   "University of Oxford, OX1 2JD, Oxfordshire UK."
+  ],
+  "authors": [
+   "Zeyu Yang",
+   "Zijie Pan",
+   "Xiatian Zhu",
+   "Li Zhang",
+   "Jianfeng Feng",
+   "Yu-Gang Jiang",
+   "Philip H. S. Torr"
+  ]
+ },
+ "2501.12202": {
+  "aff_lines": [],
+  "authors": [
+   "Zibo Zhao",
+   "Zeqiang Lai",
+   "Qingxiang Lin",
+   "Yunfei Zhao",
+   "Haolin Liu",
+   "Shuhui Yang",
+   "Yifei Feng",
+   "Mingxin Yang"
+  ]
+ },
+ "2507.23785": {
+  "aff_lines": [
+   "University of Science and Technology of China 2 Microsoft Research Asia"
+  ],
+  "authors": [
+   "Bowen Zhang",
+   "Sicheng Xu",
+   "Chuxin Wang",
+   "Jiaolong Yang",
+   "Feng Zhao",
+   "Dong Chen",
+   "Baining Guo"
+  ]
+ },
+ "2512.14284": {
+  "aff_lines": [
+   "ZHIBING LI∗ , The Chinese University of Hong Kong, China and Shanghai AI Laboratory, China",
+   "MENGCHEN ZHANG∗ , Shanghai AI Laboratory, China and Zhejiang University, China",
+   "TONG WU† , Stanford University, USA",
+   "JING TAN, The Chinese University of Hong Kong, China"
+  ],
+  "authors": [
+   "Zhibing Li",
+   "Mengchen Zhang",
+   "Tong Wu",
+   "Jing Tan",
+   "Jiaqi Wang",
+   "Dahua Lin"
+  ]
+ },
+ "2611.37387": {
+  "aff_lines": [
+   "School of Software, Tsinghua University, Beijing, China 2 Kuaishou Technology, Beijing, China",
+   "{zwq23, zhou-js24, fangjt21}@mails.tsinghua.edu.cn",
+   "{shikanle,xushenkun}@kuaishou.com liuyushen@tsinghua.edu.cn"
+  ],
+  "authors": [
+   "Weiqi Zhang",
+   "Junsheng Zhou",
+   "Juntong Fang",
+   "Kanle Shi",
+   "Shenkun Xu",
+   "Yu-Shen Liu"
+  ]
+ }
+}

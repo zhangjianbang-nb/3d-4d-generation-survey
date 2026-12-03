@@ -1,0 +1,152 @@
+{
+ "batch": 4,
+ "theme": "4D 表征演进 + 4D 生成（SDS / 视频先验路线）",
+ "notes": [
+  {
+   "id": "2412.20720",
+   "title": "4D Gaussian Splatting: Modeling Dynamic Scenes with Native 4D Primitives",
+   "title_zh": "4D Gaussian Splatting：用原生 4D 基元建模动态场景（期刊扩展版）",
+   "inst": "复旦大学 / University of Surrey",
+   "year": 2024,
+   "venue": "arXiv 期刊扩展版 (ICLR 2024 论文扩展)",
+   "category": "4D-Repr",
+   "importance": 8.5,
+   "one_line": "ICLR 2024 4DGS 的期刊扩展：把动态场景重述为用原生 4D 基元逼近时空体积，首个实现复杂动态场景高分辨率照片级实时渲染，并给出多种紧凑变体缓解存储瓶颈。",
+   "core_idea": "时空是一个整体：用带显式几何与外观的 4D 高斯基元集合逼近 4D 体积，仅用光度监督端到端优化，配合定制渲染管线实现交互帧率自由视角。",
+   "problem": "动态场景的时空结构难从 6D 光场直接学；显式形变建模对复杂动态不可扩展；4DGS 存储开销大。",
+   "method": [
+    "原生 4D 基元：各向异性 4D 椭球 + 随视角/时间演化的外观（4D 球面调和）",
+    "定制渲染管线：时间切片 + 投影，仅光度监督端到端训练",
+    "紧凑变体：多种压缩方案降低内存占用，缓解存储瓶颈",
+    "在 NVS、4D 生成、场景理解等多任务上验证"
+   ],
+   "training": "逐场景优化；支持单物体、室内、驾驶、合成与真实数据。",
+   "data": "动态多视角/单目视频。",
+   "results": "复杂动态场景高分辨率照片级实时渲染；视觉质量与效率优于同期方法。",
+   "limitations": "(1) 仍是逐场景重建而非生成；(2) 存储/显存开销大（虽有紧凑变体）；(3) 拓扑变化与长时序建模有限。",
+   "related": "4DGS (Yang et al.)、4D-Rotor、SC-GS、Spacetime Gaussian",
+   "open_source": "是（fudan-zvg.github.io/4d-gaussian-splatting）"
+  },
+  {
+   "id": "2312.14937",
+   "title": "SC-GS: Sparse-Controlled Gaussian Splatting for Editable Dynamic Scenes",
+   "title_zh": "SC-GS：稀疏控制的高斯泼溅用于可编辑动态场景",
+   "inst": "香港大学 / VAST / 浙江大学",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "category": "4D-Repr",
+   "importance": 8.5,
+   "one_line": "把动态场景的运动与外观显式解耦：少量稀疏控制点学 6DoF 变换基，经学习到的插值权重驱动稠密 3D 高斯，配 ARAP 损失保证局部刚性，支持保外观的运动编辑。",
+   "core_idea": "运动不需要每个高斯各自学：用远少于高斯的稀疏控制点承载 6DoF 变换，稠密高斯的运动由控制点变换插值得到，从而得到紧凑、时空连贯且可编辑的运动场。",
+   "problem": "动态 GS 的形变场难以学习且不可编辑；稠密逐高斯形变参数冗余、易产生空间不一致。",
+   "method": [
+    "运动/外观分解：稀疏控制点（6DoF 变换基）+ 稠密 3D 高斯（外观）",
+    "形变 MLP 预测每个控制点的时变 6DoF 变换，高斯运动由学习到的插值权重局部插值",
+    "自适应调整控制点数量与位置以匹配不同区域的运动复杂度",
+    "ARAP 损失约束空间连续与局部刚性；显式运动表示支持用户运动编辑"
+   ],
+   "training": "单目视频逐场景优化。",
+   "data": "单目动态视频（合成与真实）。",
+   "results": "新视角合成优于同期方法且渲染快；支持保外观的运动编辑应用。",
+   "limitations": "(1) 逐场景优化；(2) 控制点初始化与自适应策略敏感；(3) 大尺度非刚性形变仍难。",
+   "related": "4DGS、4D-Rotor、Deformable 3DGS、ED-NeRF",
+   "open_source": "是（GitHub yihua7/SC-GS）"
+  },
+  {
+   "id": "2402.03307",
+   "title": "4D-Rotor Gaussian Splatting: Towards Efficient Novel View Synthesis for Dynamic Scenes",
+   "title_zh": "4D-Rotor Gaussian Splatting：面向动态场景的高效新视角合成",
+   "inst": "北京大学 / Princeton University",
+   "year": 2024,
+   "venue": "SIGGRAPH 2024",
+   "category": "4D-Repr",
+   "importance": 9,
+   "one_line": "用 4D XYZT 各向异性高斯 + 几何代数 4D rotor 表示时空旋转，按时间切片投影成动态 3D 高斯，配高度优化 CUDA 实现，在 3090/4090 上达 277/583 FPS，SIGGRAPH 2024。",
+   "core_idea": "把 3DGS 直接抬到 4D：每个基元是 XYZT 空间中的各向异性高斯，用 4D rotor（时空可分离旋转表示）参数化朝向；渲染时按目标时刻切片，自然得到该时刻的 3D 高斯集合。",
+   "problem": "形变场路线（canonical + deformation）在突变运动、高保真渲染上吃力；4D 旋转参数化与切片渲染是实现难点。",
+   "method": [
+    "4D XYZT 各向异性高斯基元，外观随视角与时间变化",
+    "4D rotor（几何代数）表示 4D 旋转，时空可分离，退化时等价四元数",
+    "时间切片 + splatting 的 CUDA 优化实现，实时推理渲染"
+   ],
+   "training": "逐场景优化；多种运动模式评测。",
+   "data": "动态多视角视频（合成与真实）。",
+   "results": "3090 上 277 FPS、4090 上 583 FPS；定量/定性一致优于已有方法，尤其擅长突变运动。",
+   "limitations": "(1) 逐场景重建；(2) 显存随基元数与时长增长；(3) 依赖高质量多视角采集。",
+   "related": "4DGS、Spacetime Gaussian、SC-GS、HexPlane",
+   "open_source": "是"
+  },
+  {
+   "id": "2312.17142",
+   "title": "DreamGaussian4D: Generative 4D Gaussian Splatting",
+   "title_zh": "DreamGaussian4D：生成式 4D 高斯泼溅",
+   "inst": "NTU S-Lab / 上海 AI Lab / 北京大学 / University of Michigan",
+   "year": 2023,
+   "venue": "arXiv 技术报告 (2023)",
+   "category": "4D-Gen-SDS",
+   "importance": 8.5,
+   "one_line": "图像→4D 的高效框架：先 DreamGaussianHD 出静态 GS，再用 HexPlane + 高斯形变生成动态，最后用图生视频扩散精修 UV 纹理时序一致性，把优化从数小时压到几分钟，可导出可动画 mesh。",
+   "core_idea": "显式空间变换 + 静态 GS 是高效的 4D 表示；视频生成模型提供时空先验，用来精修纹理并保证时序一致。",
+   "problem": "已有 4D 生成方法优化数小时、运动不可控、细节差。",
+   "method": [
+    "Image-to-4D GS：DreamGaussianHD 生成静态 GS → HexPlane 动态表示 + 高斯形变生成运动",
+    "Video-to-Video 纹理精修：用预训练图生视频扩散精修 UV 纹理，并增强时序一致性",
+    "支持由驱动视频显式控制运动；可导出带时序一致纹理的动画 mesh，供 3D 引擎渲染"
+   ],
+   "training": "逐资产优化，分钟级；无需 3D 训练数据。",
+   "data": "输入图像 + 驱动视频；2D/视频扩散先验。",
+   "results": "优化时间从数小时降到几分钟；运动可控；可导出动画 mesh。",
+   "limitations": "(1) 生成质量不及照片级 4D 方法；(2) 依赖高质量驱动视频；(3) 运动复杂度受 HexPlane 表达限制。",
+   "related": "DreamGaussian、HexPlane、Consistent4D、Animate124、4D-fy",
+   "open_source": "是（jiawei-ren.github.io/projects/dreamgaussian4d）"
+  },
+  {
+   "id": "2311.14603",
+   "title": "Animate124: Animating One Image to 4D Dynamic Scene",
+   "title_zh": "Animate124：把单张图像变成 4D 动态场景",
+   "inst": "National University of Singapore / 香港大学 / 香港科技大学",
+   "year": 2023,
+   "venue": "arXiv (2023)",
+   "category": "4D-Gen-SDS",
+   "importance": 8.5,
+   "one_line": "首个“单图 + 文本运动描述 → 4D”框架：三阶段优化 4D 网格动态 NeRF——静态初始化（2D+3D 先验）、视频扩散学运动、个性化扩散修正语义漂移。",
+   "core_idea": "把“外观从图来、运动从文本/视频先验来”分阶段注入：先固化静态外观，再学运动，最后用个性化先验把漂移的主体拉回参考图。",
+   "problem": "单图 + 文本运动描述是欠约束问题；直接用视频扩散学运动会导致主体随时间偏离参考图（语义漂移）。",
+   "method": [
+    "Stage 1：用参考图 + 2D/3D 扩散先验优化静态 4D 网格 NeRF，作为动态初始化",
+    "Stage 2：用视频扩散模型学习文本描述的运动",
+    "Stage 3：用个性化扩散先验（DreamBooth 式）修正语义漂移，保持与参考图一致"
+   ],
+   "training": "逐资产三阶段优化，耗时较长。",
+   "data": "单张真实图像 + 文本；2D/3D/视频扩散先验。",
+   "results": "作为首个 image-text-to-4D 框架，定量/定性显著优于基线。",
+   "limitations": "(1) 多阶段优化慢；(2) 语义漂移只能缓解；(3) 复杂运动与遮挡仍难。",
+   "related": "Dream-in-4D、4D-fy、Consistent4D、DreamGaussian4D",
+   "open_source": "是（animate124.github.io）"
+  },
+  {
+   "id": "2311.02848",
+   "title": "Consistent4D: Consistent 360° Dynamic Object Generation from Monocular Video",
+   "title_zh": "Consistent4D：从单目视频生成一致的 360° 动态物体",
+   "inst": "CASIA / 南京大学 / 复旦大学",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "category": "4D-Gen-SDS",
+   "importance": 8.5,
+   "one_line": "把无标定单目视频的 360° 动态物体重建转成 4D 生成：用物体级 3D-aware 图像扩散（Zero123）监督 Cascade DyNeRF，并用视频插帧模型构造插值一致性损失，兼顾空间与时间一致性。",
+   "core_idea": "不采集多视图、不标定相机：把单目视频当作 4D 生成的条件，用物体级 3D-aware 扩散提供多视角监督，用插帧模型提供时间连续性监督。",
+   "problem": "多视图动态采集与相机标定成本高；单目视频欠约束，直接重建不稳定。",
+   "method": [
+    "Cascade DyNeRF：级联动态 NeRF，保证在离散时间监督下稳定收敛与时间连续",
+    "物体级 3D-aware 图像扩散（Zero123）作为主要监督信号",
+    "Interpolation-driven Consistency Loss：约束渲染帧与预训练视频插帧结果一致"
+   ],
+   "training": "逐视频优化；无需多视图/标定。",
+   "data": "无标定单目视频。",
+   "results": "与同期方法竞争，并可用于传统 text-to-3D 任务；ICLR 2024。",
+   "limitations": "(1) 依赖 Zero123 的视角质量；(2) 插帧模型误差会传导；(3) 大运动/遮挡场景不稳。",
+   "related": "Zero-1-to-3、Cascade DyNeRF、4D-fy、Animate124",
+   "open_source": "是（consistent4d.github.io）"
+  }
+ ]
+}

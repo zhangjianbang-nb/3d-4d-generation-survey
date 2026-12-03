@@ -1,0 +1,151 @@
+{
+ "batch": 5,
+ "theme": "4D 生成：混合扩散先验 / 多视图视频 / 前馈 4D 重建（2024）",
+ "notes": [
+  {
+   "id": "2311.17984",
+   "title": "4D-fy: Text-to-4D Generation Using Hybrid Score Distillation Sampling",
+   "title_zh": "4D-fy：用混合分数蒸馏做文本到 4D",
+   "inst": "University of Toronto / Vector Institute / KAUST / Snap Inc. / Stanford / University of Michigan / SFU / Google",
+   "year": 2023,
+   "venue": "CVPR 2024",
+   "category": "4D-Gen-SDS",
+   "importance": 9,
+   "one_line": "指出文生 4D 的三难权衡（外观/结构/运动），提出混合 SDS：交替使用 3D-aware 图像扩散与视频扩散两套先验，兼顾三者，CVPR 2024。",
+   "core_idea": "图像扩散擅长外观与 3D 结构但没有运动，视频扩散擅长运动但外观/结构弱；用一个交替优化的混合 SDS 把两类先验按阶段注入同一个 4D 表示。",
+   "problem": "现有文生 4D 在外观质量、3D 结构、运动三方面存在此消彼长的三难权衡。",
+   "method": [
+    "混合 SDS：交替使用 3D-aware 图像扩散（外观/结构）与文本到视频扩散（运动）的监督",
+    "多阶段优化 + 哈希网格动态 NeRF 表示",
+    "改进 VSD 与多阶段调度，提升细节与运动质量"
+   ],
+   "training": "逐场景优化，耗时较长；无需 4D 数据。",
+   "data": "文本 + 2D/视频扩散先验。",
+   "results": "生成外观可信、3D 结构合理且运动明显的 4D 场景；CVPR 2024。",
+   "limitations": "(1) 优化慢；(2) 三先验权重需调参；(3) 运动幅度受表示限制。",
+   "related": "MAV3D、Animate124、TC4D、DreamGaussian4D",
+   "open_source": "是（sherwinbahmani.github.io/4dfy）"
+  },
+  {
+   "id": "2403.17920",
+   "title": "TC4D: Trajectory-Conditioned Text-to-4D Generation",
+   "title_zh": "TC4D：轨迹条件的文本到 4D 生成",
+   "inst": "University of Toronto / Vector Institute / Snap Inc. / CUHK / Stanford / NTU / HKU / University of Michigan / SFU / Google",
+   "year": 2024,
+   "venue": "ECCV 2024",
+   "category": "4D-Gen-SDS",
+   "importance": 8.5,
+   "one_line": "把运动分解为全局轨迹（样条参数化刚体变换）+ 局部形变（视频扩散监督），支持沿任意轨迹运动与组合式场景生成，显著提升运动幅度与真实感，ECCV 2024。",
+   "core_idea": "现有 4D 表示的运动被限制在体积渲染的包围盒内；把“整体去哪”与“局部怎么动”解耦，全局用样条轨迹控制，局部用视频先验学，就能生成大范围位移。",
+   "problem": "形变模型/时变神经表示能表达的运动幅度有限，无法合成远超包围盒的运动，导致 4D 与视频生成的真实感差距。",
+   "method": [
+    "全局运动：场景包围盒沿样条参数化的轨迹做刚体变换",
+    "局部形变：用文本到视频模型的 VSDS 监督学习符合全局轨迹的局部形变",
+    "支持任意轨迹条件、组合式场景生成"
+   ],
+   "training": "逐场景优化；视频先验为 VideoCrafter2 等。",
+   "data": "文本 + 视频扩散先验。",
+   "results": "运动幅度与真实感显著提升，支持场景级运动；用户研究优于基线。",
+   "limitations": "(1) 腿部运动不完美、脚滑；(2) 视频先验只有 16 帧，难以覆盖完整周期运动；(3) 依赖视频模型质量。",
+   "related": "4D-fy、MAV3D、Animate124、DreamScene4D",
+   "open_source": "是（sherwinbahmani.github.io/tc4d）"
+  },
+  {
+   "id": "2405.20674",
+   "title": "4Diffusion: Multi-view Video Diffusion Model for 4D Generation",
+   "title_zh": "4Diffusion：面向 4D 生成的多视图视频扩散模型",
+   "inst": "北京航空航天大学 / 上海 AI Lab / 香港大学",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "category": "4D-Gen-Video",
+   "importance": 8.5,
+   "one_line": "把运动模块插入冻结的 3D-aware 扩散模型，训练出统一的多视图视频扩散 4DM，再用 4D-aware SDS + 锚点损失优化动态 NeRF，从单目视频生成时空一致的 4D 内容，NeurIPS 2024。",
+   "core_idea": "与其拼接多个扩散模型（易产生时序闪烁与不一致），不如训练一个同时懂多视图与时间的统一扩散模型，再用它做 4D-aware SDS。",
+   "problem": "现有多先验拼接方案缺少多视图时空联合建模，时序外观不一致、闪烁。",
+   "method": [
+    "4DM：在冻结的 3D-aware 扩散模型中插入可学习运动模块，捕获多视图时空相关性；在小规模精选数据上训练",
+    "4D-aware SDS 损失：基于 4DM 优化动态 NeRF 表示，消除多模型拼接的差异",
+    "锚点损失：增强外观细节、帮助动态 NeRF 学习"
+   ],
+   "training": "4DM 在小规模多视图视频数据上训练；4D 表示为逐资产优化。",
+   "data": "精选多视图视频数据 + 输入单目视频。",
+   "results": "定性/定量优于此前方法，时空一致性更好。",
+   "limitations": "(1) 仍依赖逐资产 SDS 优化；(2) 训练数据规模有限；(3) 大运动与遮挡仍难。",
+   "related": "4Diffusion、Diffusion4D、SV4D、L4GM",
+   "open_source": "是（aejion.github.io/4diffusion）"
+  },
+  {
+   "id": "2405.16645",
+   "title": "Diffusion4D: Fast Spatial-temporal Consistent 4D Generation via Video Diffusion Models",
+   "title_zh": "Diffusion4D：用视频扩散做快速时空一致 4D 生成",
+   "inst": "University of Toronto / 北京交通大学 / UT Austin / University of Cambridge",
+   "year": 2024,
+   "venue": "arXiv (2024)",
+   "category": "4D-Gen-Video",
+   "importance": 9,
+   "one_line": "训练 4D-aware 视频扩散模型直接合成动态资产的环绕视角视频，用 3D→4D 运动幅度度量与重建损失控制动态强度，再用高斯泼溅由粗到细显式构建 4D，几分钟出高保真 4D 资产。",
+   "core_idea": "把视频扩散的时间一致性“迁移”为 4D 所需的时空一致性：先生成多视角环绕视频（伪多视图），再显式重建 4DGS，从而绕开慢速 SDS。",
+   "problem": "多先验 SDS 优化慢、多视图不一致；缺少可控动态强度的机制。",
+   "method": [
+    "在精选动态 3D 数据集上训练 4D-aware 视频扩散模型，合成动态资产的环绕视角",
+    "提出 3D-to-4D 运动幅度度量作为引导，配运动幅度重建损失与 3D-aware CFG 控制动态强度",
+    "由粗到细的高斯泼溅显式构建 4D 资产"
+   ],
+   "training": "4D-aware 视频扩散在大规模动态 3D 数据上训练；重建为逐资产优化（分钟级）。",
+   "data": "精选动态 3D 数据集（含 Objaverse 动画等）。",
+   "results": "生成效率与 4D 几何一致性优于此前 SOTA；几分钟出结果。",
+   "limitations": "(1) 依赖动态 3D 数据质量与规模；(2) 环绕视频覆盖有限；(3) 显式重建仍有几何误差。",
+   "related": "SV3D、4Diffusion、SV4D、L4GM、4Real",
+   "open_source": "是（vita-group.github.io/Diffusion4D）"
+  },
+  {
+   "id": "2406.07472",
+   "title": "4Real: Towards Photorealistic 4D Scene Generation via Video Diffusion Models",
+   "title_zh": "4Real：用视频扩散模型生成近照片级 4D 场景",
+   "inst": "Snap Inc. / Carnegie Mellon University",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "category": "4D-Gen-Video",
+   "importance": 9,
+   "one_line": "放弃多视图生成模型、直接用真实视频扩散：先生成参考视频，再用冻结时间视频学 canonical 3D 表示并联合学逐帧形变吸收不一致，最后学时间形变，实现近照片级文本→4D 场景，NeurIPS 2024。",
+   "core_idea": "多视图生成模型在合成物体数据上微调，导致结果物体中心、缺照片感；改用真实世界视频模型，并把“视频不一致”显式建模成逐帧形变，而不是假装它不存在。",
+   "problem": "现有 4D 生成依赖合成 3D 数据微调的多视图模型，场景物体中心、不真实、难捕捉物体-环境交互。",
+   "method": [
+    "用视频生成模型生成参考视频",
+    "从参考视频生成“冻结时间”视频，学习 canonical 3D 表示（3DGS）",
+    "联合学习逐帧形变以吸收冻结时间视频的不一致；再基于 canonical 表示学习时间形变",
+    "多视角可渲染的动态场景"
+   ],
+   "training": "逐场景优化（>1 小时）；无需 4D 数据。",
+   "data": "真实世界视频预训练的视频扩散模型 + 文本。",
+   "results": "首个近照片级文本→4D 场景生成；结构与真实感显著提升。",
+   "limitations": "(1) 继承视频模型的分辨率/模糊/快速运动伪影；(2) 相机位姿估计与突变场景易失败；(3) 3DGS 几何质量有限，难出高质量 mesh；(4) 仍需 >1 小时。",
+   "related": "4Diffusion、Diffusion4D、TC4D、DreamScene4D",
+   "open_source": "是（snap-research.github.io/4Real）"
+  },
+  {
+   "id": "2406.10324",
+   "title": "L4GM: Large 4D Gaussian Reconstruction Model",
+   "title_zh": "L4GM：大型 4D 高斯重建模型",
+   "inst": "NVIDIA / University of Toronto / University of Cambridge / MIT / NTU S-Lab",
+   "year": 2024,
+   "venue": "NeurIPS 2024",
+   "category": "4D-Gen-FF",
+   "importance": 9.5,
+   "one_line": "首个 4D 大重建模型：单目视频一次前向 1 秒出逐帧 3DGS，自建 Objaverse-4D 数据集（44K 物体/110K 动画/48 视角/3 亿帧），加时序自注意力与插值上采样，仅用合成数据也能泛化真实视频。",
+   "core_idea": "把 LGM（多视图 3D 大重建模型）扩展到时间维：输入低帧率视频帧，输出每帧 3DGS；用时序自注意力学跨帧一致性，再用插值模型把表示升到高帧率。",
+   "problem": "4D 重建/生成方法要么逐资产优化慢，要么缺少大规模动态 3D 训练数据。",
+   "method": [
+    "构建 Objaverse-4D：44K 物体、110K 动画、48 视角渲染，共 12M 视频/300M 帧",
+    "在预训练 LGM 上加时序自注意力层，输出逐帧 3D 高斯集合",
+    "每时间步多视图渲染损失训练；训练插值模型生成中间时刻的 3DGS 表示以提升帧率"
+   ],
+   "training": "在大规模合成动态多视图数据上训练；推理单次前向约 1 秒。",
+   "data": "Objaverse-4D（自建，合成）。",
+   "results": "比现有 4D 重建/文生 4D 方法快数个数量级；对真实/生成视频泛化良好。",
+   "limitations": "(1) 仅合成数据训练，真实复杂动态有域差；(2) 单目输入，遮挡/背面靠先验；(3) 长视频与拓扑变化仍难。",
+   "related": "LGM、SV4D、4DNeX、Diffusion4D、Vidu4D",
+   "open_source": "是（research.nvidia.com/labs/toronto-ai/l4gm）"
+  }
+ ]
+}

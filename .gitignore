@@ -1,0 +1,15 @@
+# downloaded source PDFs (copyright: original authors, not redistributed)
+pdfs/
+# raw crawl caches (too large, reproducible via scripts/fetch_arxiv*.py)
+data/arxiv_raw.json
+data/candidates.json
+data/digests/
+data/digests_lite/
+data/*.log
+# acceptance screenshots (local only)
+pages_sheet.jpg
+zoom_p4_p6.jpg
+report/
+tmp_*/
+__pycache__/
+*.pyc

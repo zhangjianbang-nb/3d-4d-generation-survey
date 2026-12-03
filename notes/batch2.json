@@ -1,0 +1,150 @@
+{
+ "batch": 2,
+ "theme": "3D 生成：多视图先验 → 前馈大重建模型（2023-2025）",
+ "notes": [
+  {
+   "id": "2303.11328",
+   "title": "Zero-1-to-3: Zero-shot One Image to 3D Object",
+   "title_zh": "Zero-1-to-3：单图零样本生成 3D 物体",
+   "inst": "Columbia University / Toyota Research Institute",
+   "year": 2023,
+   "venue": "ICCV 2023",
+   "category": "3D-MVDiff",
+   "importance": 9,
+   "one_line": "用视角条件扩散把“单图新视角合成”变成可控生成：在合成数据上学习相对相机控制，却对真实图像/绘画保持零样本泛化，配合 SJC 可做单图 3D 重建，成为后续多视图先验的基石。",
+   "core_idea": "大扩散模型已学到自然图像的几何先验；只需在合成多视图数据上学习“相对视角→图像”的条件控制，就能在任意输入图上做新视角合成，再把多视角一致性转化为 3D。",
+   "problem": "单图 3D 重建严重欠约束；此前方法要么类别特定，要么依赖逐形状 SDS 优化，慢且 3D 不一致。",
+   "method": [
+    "视角条件扩散：以输入图 + 相对相机变换（方位角/仰角/半径）为条件，生成目标视角图像",
+    "在 Objaverse 渲染的合成多视图数据上微调 Stable Diffusion（仅训练视角控制通路）",
+    "3D 重建：配合 Score Jacobian Chaining（SJC）把多视角 score 蒸馏进体素 NeRF，再提取 mesh；A6000 上约 30 分钟"
+   ],
+   "training": "在合成多视图数据上微调；推理时新视角生成是单次前向。",
+   "data": "Objaverse 渲染的合成多视图（约 80 万物体规模）。",
+   "results": "零样本新视角合成显著优于同期单图重建/新视角方法；对分布外数据与印象派绘画也能泛化。",
+   "limitations": "(1) 生成视角间仍有不一致；(2) 3D 重建仍需 SJC 优化（30 分钟）；(3) 对遮挡/背面幻觉强，几何精度有限。",
+   "related": "One-2-3-45、SyncDreamer、Wonder3D、MVDream、Zero123-XL",
+   "open_source": "是（zero123.cs.columbia.edu）"
+  },
+  {
+   "id": "2306.16928",
+   "title": "One-2-3-45: Any Single Image to 3D Mesh in 45 Seconds without Per-Shape Optimization",
+   "title_zh": "One-2-3-45：任意单图 45 秒出 3D mesh，无需逐形状优化",
+   "inst": "UC San Diego / UCLA / Cornell / 浙江大学 / IIT Madras / Adobe",
+   "year": 2023,
+   "venue": "NeurIPS 2023",
+   "category": "3D-FF",
+   "importance": 8.5,
+   "one_line": "先用 Zero123 生成 4 个正交视角，再用泛化 SDF 表面重建网络一次前向出 360° 带纹理 mesh，45 秒完成、无需逐形状优化，首次把“多视图扩散 + 前馈重建”串成实用流水线。",
+   "core_idea": "多视图扩散负责“补全看不见的区域”，泛化神经表面重建负责“把不一致的多视图融合成水密几何”；关键在训练策略让重建网络容忍多视图预测的噪声。",
+   "problem": "SDS 类方法优化慢、3D 不一致、几何差；多视图扩散的输出彼此不一致，传统重建方法难以直接融合。",
+   "method": [
+    "用 Zero123 从输入图生成 0°/90°/180°/270° 四个正交视角",
+    "基于 SDF 的泛化神经表面重建（SparseNeuS 路线）一次前向融合多视图",
+    "针对 360° 重建的训练策略：视角采样、深度/法线监督、可见性处理，缓解多视图不一致"
+   ],
+   "training": "重建网络在多视图数据上训练；推理时单次前向，45 秒/物体。",
+   "data": "Objaverse 渲染多视图 + 合成/真实评测数据。",
+   "results": "几何质量、3D 一致性与输入保真度均优于同期零样本方法，运行时间大幅缩短；可无缝接文生图做 text-to-3D。",
+   "limitations": "(1) 依赖 Zero123 的视角质量，背面仍靠幻觉；(2) 4 视角覆盖有限，复杂拓扑易丢细节；(3) 纹理分辨率一般。",
+   "related": "Zero-1-to-3、SyncDreamer、Wonder3D、LRM、InstantMesh",
+   "open_source": "是（one-2-3-45.com）"
+  },
+  {
+   "id": "2311.04400",
+   "title": "LRM: Large Reconstruction Model for Single Image to 3D",
+   "title_zh": "LRM：单图到 3D 的大重建模型",
+   "inst": "Adobe Research / Australian National University",
+   "year": 2023,
+   "venue": "ICLR 2024",
+   "category": "3D-FF",
+   "importance": 9.5,
+   "one_line": "首个 5 亿参数大重建模型：单图→triplane NeRF 一次前向仅 5 秒，在约 100 万物体（Objaverse 合成 + MVImgNet 真实）上端到端训练，把 3D 生成从“逐形状优化”推向“前馈大模型”范式。",
+   "core_idea": "用高容量 transformer 直接把图像 token 映射成 triplane NeRF 参数，靠海量多视图数据学出通用 3D 先验，推理时无需任何优化。",
+   "problem": "此前方法要么类别特定、要么逐形状 SDS 优化（慢且不稳），缺少可扩展的通用单图 3D 大模型。",
+   "method": [
+    "图像编码器（DINO）+ transformer（约 5 亿参数）直接回归 triplane NeRF",
+    "端到端多视图渲染监督：输入图→预测 NeRF→渲染随机视角→与真值比对",
+    "大规模混合数据训练：Objaverse 合成渲染 + MVImgNet 真实视频重建"
+   ],
+   "training": "端到端训练，约 100 万物体、多视图监督；推理 5 秒/物体。",
+   "data": "Objaverse（合成）+ MVImgNet（真实）。",
+   "results": "对真实拍摄、生成模型输出等分布外输入也能泛化；5 秒出高质量 NeRF，可导出 mesh；ICLR 2024。",
+   "limitations": "(1) triplane NeRF 分辨率有限，细节与薄结构易丢；(2) 背面完全依赖先验幻觉；(3) 需要大规模 3D 数据与算力。",
+   "related": "InstantMesh、TripoSR、GRM、LGM、TRELLIS、Hunyuan3D",
+   "open_source": "是（yiconghong.me/LRM）"
+  },
+  {
+   "id": "2404.07191",
+   "title": "InstantMesh: Efficient 3D Mesh Generation from a Single Image with Sparse-view Large Reconstruction Models",
+   "title_zh": "InstantMesh：稀疏视图大重建模型的单图高效 mesh 生成",
+   "inst": "腾讯 ARC Lab / 上海科技大学",
+   "year": 2024,
+   "venue": "arXiv (2024)",
+   "category": "3D-FF",
+   "importance": 9,
+   "one_line": "多视图扩散 + 稀疏视图 LRM，并把可微等值面提取嵌进网络直接在 mesh 上优化（深度/法线监督），10 秒出高质量 mesh，开源全套代码与权重，成为工业界最常用的 image-to-3D 流水线之一。",
+   "core_idea": "把“生成多视图”和“重建 mesh”解耦但端到端可训：LRM 主干输出三平面特征，经可微等值面提取（FlexiCubes）得到 mesh，从而能直接用几何监督训练。",
+   "problem": "LRM 输出 NeRF 再提 mesh 会损失几何精度；稀疏视图输入下 mesh 质量与训练效率不足。",
+   "method": [
+    "Zero123++ 类多视图扩散生成 6 个一致视角",
+    "稀疏视图 LRM：图像 token + 相机 token → triplane 特征 → 可微等值面提取（FlexiCubes）→ mesh",
+    "训练时直接对 mesh 表面施加深度/法线监督，提升几何精度与收敛速度"
+   ],
+   "training": "在 Objaverse 等大规模多视图数据上训练；推理约 10 秒。",
+   "data": "Objaverse 渲染多视图。",
+   "results": "在公开数据集上定性/定量均显著优于同期 image-to-3D 基线；代码、权重、demo 全开源。",
+   "limitations": "(1) 依赖多视图扩散的一致性；(2) 纹理由顶点色/烘焙得到，细节有限；(3) 大场景与薄结构仍吃力。",
+   "related": "LRM、Zero123++、TripoSR、CRM、TRELLIS",
+   "open_source": "是（GitHub TencentARC/InstantMesh）"
+  },
+  {
+   "id": "2403.02151",
+   "title": "TripoSR: Fast 3D Object Reconstruction from a Single Image",
+   "title_zh": "TripoSR：单图快速 3D 物体重建",
+   "inst": "Tripo AI (VAST) / Stability AI",
+   "year": 2024,
+   "venue": "arXiv 技术报告 (2024)",
+   "category": "3D-FF",
+   "importance": 8.5,
+   "one_line": "在 LRM 架构上做数据清洗、模型设计与训练技巧三项改良，单图 0.5 秒内出 mesh，MIT 许可开源，成为最广泛使用的快速 image-to-3D 基线之一。",
+   "core_idea": "不改变 LRM 的“图像→三平面→NeRF”主干，而是把工程细节做到极致：高质量数据筛选、更高效的 token 化与解码、稳健的训练配方。",
+   "problem": "LRM 类模型推理仍不够快、开源实现质量参差，缺少一个许可宽松、易部署的强基线。",
+   "method": [
+    "数据侧：对 Objaverse 渲染做质量过滤与视角采样优化",
+    "模型侧：改进图像 token 化与三平面解码器，降低计算量",
+    "训练侧：调整损失、学习率与课程，提升收敛稳定性"
+   ],
+   "training": "大规模多视图监督训练；推理 <0.5 秒。",
+   "data": "Objaverse 过滤后的渲染数据。",
+   "results": "公开数据集上定量/定性优于其他开源方案；MIT 许可，HuggingFace 提供权重。",
+   "limitations": "(1) 背面幻觉强；(2) 几何细节与薄结构有限；(3) 单图输入，无法利用多视图。",
+   "related": "LRM、InstantMesh、SF3D、TRELLIS",
+   "open_source": "是（MIT，GitHub VAST-AI-Research/TripoSR）"
+  },
+  {
+   "id": "2412.01506",
+   "title": "Structured 3D Latents for Scalable and Versatile 3D Generation (TRELLIS)",
+   "title_zh": "TRELLIS：结构化 3D 潜表示实现可扩展通用 3D 生成",
+   "inst": "清华大学 / USTC / Microsoft Research",
+   "year": 2024,
+   "venue": "ICLR 2025 (Oral)",
+   "category": "3D-Native",
+   "importance": 9.5,
+   "one_line": "提出 SLAT 结构化潜表示（稀疏体素 + 密集多视图视觉特征），一个模型可解码为 NeRF/3DGS/mesh，2B 参数 rectified flow 在 50 万物体上训练，质量大幅领先并支持局部编辑。",
+   "core_idea": "把 3D 资产的“结构”（稀疏占据体素）与“外观”（视觉基础模型的多视图特征）解耦融合：生成模型只在活跃体素上预测局部潜码，解码器再按需映射到不同 3D 格式。",
+   "problem": "3D 表征碎片化（mesh/点云/NeRF/3DGS 各有所长），缺少统一、可扩展、可多格式解码的生成式表示；3D 生成质量仍落后 2D。",
+   "method": [
+    "SLAT：在物体表面的活跃稀疏体素上定义局部潜码，潜码由密集渲染视图的视觉特征融合而来",
+    "Rectified flow transformer 在 SLAT 空间做生成，规模扩到 2B 参数",
+    "多格式解码器：SLAT → NeRF / 3D Gaussian / mesh；支持局部 3D 编辑"
+   ],
+   "training": "在 50 万物体的大规模 3D 资产数据集上训练；文本/图像条件生成。",
+   "data": "约 50 万多样 3D 物体（含 Objaverse 等）。",
+   "results": "质量显著超过同期同规模方法；支持灵活输出格式与局部编辑；ICLR 2025 Oral。",
+   "limitations": "(1) 依赖视觉基础模型特征与稀疏体素分辨率；(2) 训练数据与算力需求大；(3) 细薄结构与透明材质仍难。",
+   "related": "LRM、3DTopia-XL、Hunyuan3D 2.0、Clay、XCube",
+   "open_source": "是（GitHub Microsoft/TRELLIS）"
+  }
+ ]
+}
