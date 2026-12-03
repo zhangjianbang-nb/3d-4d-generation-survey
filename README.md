@@ -24,14 +24,15 @@
 ## 仓库结构
 
 ```
-index.html                网页版报告（GitHub Pages 入口）
-REPORT_3D4D.pdf           54 页正式 PDF（40MB）
-figures/                  72 张论文插图 + manifest.json
-notes/deep_notes.json     36 篇结构化笔记
-data/quick_final.json     130 篇速览（venue + 中文一句话）
-data/glossary.json        32 条术语
-data/survey_body.html     领域综述正文
-scripts/                  检索、筛选、裁剪、生成、验收脚本
+index.html                        网页版报告（GitHub Pages 入口）
+REPORT_3D4D_standalone.html       单文件版（72 张插图内嵌为 data URI，离线可开，46MB）
+REPORT_3D4D.pdf                   54 页正式 PDF（40MB）
+figures/                          72 张论文插图 + manifest.json
+notes/deep_notes.json             36 篇结构化笔记
+data/quick_final.json             130 篇速览（venue + 中文一句话）
+data/glossary.json                32 条术语
+data/survey_body.html             领域综述正文
+scripts/                          检索、筛选、裁剪、生成、验收脚本
 ```
 
 ## 口径与声明
